@@ -1,0 +1,1 @@
+ACTION=="add", SUBSYSTEM=="platform", KERNEL=="hpomen_light", RUN+="/bin/chgrp hpomenlight /sys/devices/platform/hpomen_light/colors", RUN+="/bin/chmod 0660 /sys/devices/platform/hpomen_light/colors"

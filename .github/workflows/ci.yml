@@ -1,0 +1,30 @@
+name: Checks
+
+on: [push, pull_request, workflow_dispatch]
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+      - name: Install build and desktop dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y python3-gi gir1.2-gtk-3.0 python3-pil python3-cairo build-essential linux-headers-generic xvfb xauth
+      - name: Unit and protocol tests
+        run: make test
+      - name: GTK and capture tests
+        env:
+          XDG_SESSION_TYPE: x11
+        run: xvfb-run -a make test-gui
+      - name: Build kernel module (no loading)
+        run: |
+          kdir="$(printf '%s\n' /usr/src/linux-headers-*-generic | sort -V | tail -n 1)"
+          make -C driver KDIR="$kdir"
+      - name: Validate scripts and release archive
+        run: |
+          bash -n run.sh scripts/*.sh
+          python3 scripts/build-release.py

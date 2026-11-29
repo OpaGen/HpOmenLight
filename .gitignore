@@ -1,0 +1,15 @@
+.superpowers/
+__pycache__/
+*.py[cod]
+driver/*.o
+driver/*.ko
+driver/*.mod
+driver/*.mod.c
+driver/.*.cmd
+driver/Module.symvers
+driver/modules.order
+.pytest_cache/
+dist/
+.venv/
+*.log
+.env

@@ -1,0 +1,25 @@
+name: Ошибка / Bug report
+description: Проблема с приложением или совместимостью OMEN
+body:
+  - type: textarea
+    attributes:
+      label: Что произошло / What happened
+      description: Шаги воспроизведения, ожидаемый результат и текст ошибки.
+    validations:
+      required: true
+  - type: input
+    attributes:
+      label: Модель ноутбука и плата / Laptop model and board
+      placeholder: OMEN 15-en1xxx, 88D2
+    validations:
+      required: true
+  - type: input
+    attributes:
+      label: Дистрибутив, ядро и сеанс / Distribution, kernel, session
+      placeholder: Linux Mint 22.3, 7.0.0-43-generic, Cinnamon X11
+    validations:
+      required: true
+  - type: textarea
+    attributes:
+      label: Диагностика / Diagnostics
+      description: Версия приложения, результат dkms status -m hpomen-light и ошибки из терминала. Не прикладывай пароли.
